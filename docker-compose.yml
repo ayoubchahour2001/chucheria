@@ -1,0 +1,33 @@
+services:
+  examen_chuches:
+    container_name: examen_chuches
+    build: .
+    ports:
+      - "7005:80"
+    volumes:
+      - ./web:/var/www/html
+    environment:
+      DB_HOST: "db"
+      DB_USER: "root"
+      DB_PASS: "secret"
+      DB_NAME: "zoo_db"
+  db:
+    image: mysql:8.0
+    container_name: mysql_db2
+    environment:
+      MYSQL_ROOT_PASSWORD: secret
+      MYSQL_DATABASE: zoo_db
+    volumes:
+      - db_data:/var/lib/mysql
+
+  phpmyadmin2:
+    container_name: phpmyadmin2
+    image: phpmyadmin/phpmyadmin
+    ports:
+      - "7006:80"
+    environment:
+      PMA_HOST: db
+
+# Volumen para que la base de datos sea persistente
+volumes:
+  db_data:
