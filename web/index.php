@@ -7,7 +7,7 @@ include 'db_connect.php';
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Examen Chuches CHAHOUR AYOUB</title>
+    <title>Gestión de chucherías</title>
     <style>
         body {
             font-family: Arial, sans-serif;
